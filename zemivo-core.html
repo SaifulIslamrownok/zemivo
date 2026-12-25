@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c35">
+  <title>Zemivo | Core System</title>
+
+  <style>
+    :root {
+      --bg: #061326;
+      --panel: rgba(14, 38, 66, .82);
+      --panel2: rgba(17, 53, 83, .72);
+      --line: rgba(103, 232, 249, .18);
+      --cyan: #67e8f9;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --text: #effaff;
+      --muted: #a9c2d8;
+      --warning: #fbbf24;
+      --green: #4ade80;
+      --red: #fb7185;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, #123b60 0%, transparent 38%),
+        radial-gradient(ellipse at 90% 20%, #30205d 0%, transparent 35%),
+        linear-gradient(145deg, #030b18, #071c35 55%, #10152f);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1250px, 94%);
+      margin: auto;
+      padding: 22px 0 45px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #061326;
+      font-size: 23px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), #818cf8);
+      box-shadow: 0 0 28px #38bdf855;
+    }
+
+    h1 { margin: 0; font-size: 23px; }
+    .subtitle { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+    .preview {
+      border: 1px solid #fbbf2455;
+      background: #fbbf2415;
+      color: #fde68a;
+      border-radius: 30px;
+      padding: 9px 14px;
+      font-size: 12px;
+    }
+
+    .hero {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      background: linear-gradient(120deg, #0c3151dd, #211b4add);
+      box-shadow: 0 20px 60px #0005;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -70px;
+      top: -90px;
+      border-radius: 50%;
+      border: 1px solid #67e8f944;
+      box-shadow: 0 0 0 25px #67e8f90b,
+                  0 0 0 55px #67e8f907;
+    }
+
+    .hero h2 { margin: 0 0 9px; font-size: 25px; }
+    .hero p { margin: 0; max-width: 700px; color: #c5dced; line-height: 1.7; }
+
+    .notice {
+      margin-top: 17px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #fbbf2455;
+      background: #fbbf2410;
+      color: #fde68a;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 17px;
+      color: var(--cyan);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 19px;
+      min-width: 0;
+      box-shadow: 0 12px 35px #0003;
+      transition: .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #67e8f966;
+      background: var(--panel2);
+    }
+
+    .card-icon { font-size: 26px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 9px; font-size: 16px; }
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+      min-height: 43px;
+      margin: 0 0 14px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      color: #fde68a;
+      background: #fbbf2418;
+      border: 1px solid #fbbf2433;
+    }
+
+    .status.ready {
+      color: #a7f3d0;
+      background: #4ade8015;
+      border-color: #4ade8040;
+    }
+
+    .status.pending {
+      color: #c4b5fd;
+      background: #a78bfa15;
+      border-color: #a78bfa44;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .link {
+      display: inline-block;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      background: #0b4261;
+      border: 1px solid #67e8f944;
+      color: #dffaff;
+    }
+
+    .link:hover { background: #126184; }
+
+    .info-panel {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #0a2039;
+      border: 1px solid var(--line);
+    }
+
+    .info-panel h3 { margin-top: 0; color: var(--cyan); }
+    .info-panel p, .info-panel li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .system-map {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-width: 650px;
+      margin-top: 14px;
+    }
+
+    .map-node {
+      text-align: center;
+      padding: 12px;
+      border: 1px solid #67e8f944;
+      background: #123654;
+      border-radius: 11px;
+      font-size: 13px;
+    }
+
+    .arrow { text-align: center; color: var(--cyan); }
+
+    footer {
+      text-align: center;
+      color: #7f9db7;
+      font-size: 12px;
+      padding-top: 28px;
+    }
+
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: 92%; padding-top: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px; }
+      .hero h2 { font-size: 21px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div class="brand">
+        <div class="logo">Z</div>
+        <div>
+          <h1>Zemivo Core System</h1>
+          <div class="subtitle">Central Platform Foundation</div>
+        </div>
+      </div>
+      <div class="preview">PREVIEW MODE · Backend সংযুক্ত নয়</div>
+    </header>
+
+    <section class="hero">
+      <h2>এক জায়গায় Zemivo-র মূল সিস্টেম</h2>
+      <p>
+        Platform management, Owner Admin authority, security,
+        AI integration, page communication, Firebase এবং financial
+        architecture-এর কেন্দ্রীয় পরিকল্পনা।
+      </p>
+      <div class="notice">
+        সতর্কতা: এই পেজটি এখন Dashboard-এর প্রাথমিক কাঠামো।
+        এখানে দেখানো কোনো নিয়ন্ত্রণ Firebase বা Server-এ এখনো
+        কার্যকর হয়েছে বলে ধরে নেওয়া যাবে না।
+      </div>
+    </section>
+
+    <h2 class="section-title">Core Management Modules</h2>
+
+    <section class="grid">
+
+      <article class="card">
+        <div class="card-icon">👑</div>
+        <h3>Owner Admin Control</h3>
+        <p>Owner-এর সর্বোচ্চ কর্তৃত্ব, নিরাপদ অ্যাকাউন্ট, MFA এবং জরুরি পুনরুদ্ধারের পরিকল্পনা।</p>
+        <span class="status pending">Backend integration pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Admin Permission</h3>
+        <p>Admin নিয়োগ, সীমিত দায়িত্ব, অনুমতি পরিবর্তন এবং প্রয়োজনে ক্ষমতা প্রত্যাহারের ব্যবস্থা।</p>
+        <span class="status pending">Backend integration pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Security & Privacy</h3>
+        <p>Authentication, access control, suspicious activity, audit log এবং privacy architecture।</p>
+        <span class="status pending">Backend integration pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI Engine</h3>
+        <p>প্রতিটি উপযুক্ত পেজে AI সহায়তা, অনুবাদ, তথ্য যাচাই এবং নিরাপদ AI gateway।</p>
+        <span class="status pending">AI connection pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🔗</div>
+        <h3>Page Communication</h3>
+        <p>এক পেজ থেকে অন্য পেজে নিরাপদ navigation, shared identity এবং common services।</p>
+        <span class="status pending">Integration pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🔥</div>
+        <h3>Firebase Backend</h3>
+        <p>Authentication, Firestore, Cloud Functions, App Check এবং server-side validation।</p>
+        <span class="status pending">Connection verification pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💰</div>
+        <h3>ZMV Financial Security</h3>
+        <p>Wallet, transaction ledger, creator earnings এবং server-controlled financial records।</p>
+        <span class="status pending">Backend integration pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💾</div>
+        <h3>Backup & Recovery</h3>
+        <p>নিয়মিত backup, recovery procedure, data integrity এবং emergency restoration পরিকল্পনা।</p>
+        <span class="status pending">Setup pending</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📱</div>
+        <h3>Device & Accessibility</h3>
+        <p>Mobile, desktop, tablet, screen reader, voice support এবং user consent ভিত্তিক device access।</p>
+        <span class="status pending">Testing pending</span>
+      </article>
+
+    </section>
+
+    <h2 class="section-title">Existing Page Navigation</h2>
+
+    <section class="card">
+      <h3>প্রধান পেজগুলো</h3>
+      <p>নিচের লিংকগুলো পরিচিত ফাইলের নাম অনুযায়ী রাখা হয়েছে। কোনো পেজের ফাইল না থাকলে লিংক কাজ করবে না।</p>
+
+      <nav class="links">
+        <a class="link" href="index.html">Home</a>
+        <a class="link" href="feed.html">Feed</a>
+        <a class="link" href="profile.html">Profile</a>
+        <a class="link" href="friends.html">Friends</a>
+        <a class="link" href="messenger.html">Messenger</a>
+        <a class="link" href="groups.html">Groups</a>
+        <a class="link" href="events.html">Events</a>
+        <a class="link" href="marketplace.html">Marketplace</a>
+        <a class="link" href="notifications.html">Notifications</a>
+        <a class="link" href="search.html">Search</a>
+        <a class="link" href="settings.html">Settings</a>
+        <a class="link" href="insights.html">Insights</a>
+        <a class="link" href="saved.html">Saved</a>
+        <a class="link" href="referrals.html">Referrals</a>
+      </nav>
+    </section>
+
+    <section class="info-panel">
+      <h3>Core System Architecture</h3>
+      <p>প্রস্তাবিত মূল যোগাযোগ কাঠামো:</p>
+
+      <div class="system-map">
+        <div class="map-node">Firebase Authentication</div>
+        <div class="arrow">↓</div>
+        <div class="map-node">Verified User UID</div>
+        <div class="arrow">↓</div>
+        <div class="map-node">Profile + Private Account</div>
+        <div class="arrow">↓</div>
+        <div class="map-node">Social Data · Messages · Groups · Notifications</div>
+        <div class="arrow">↓</div>
+        <div class="map-node">AI Gateway · Security · Page Communication</div>
+        <div class="arrow">↓</div>
+        <div class="map-node">Server-controlled Financial Layer · ZMV</div>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <h3>নিরাপত্তার গুরুত্বপূর্ণ নিয়ম</h3>
+      <ul>
+        <li>Owner Admin-এর সর্বোচ্চ কর্তৃত্ব থাকবে এবং তা Backend-এ যাচাই হবে।</li>
+        <li>অন্য Admin-দের অনুমতি সীমিত ও দায়িত্বভিত্তিক হবে।</li>
+        <li>গুরুত্বপূর্ণ পরিবর্তনে MFA এবং Audit Log প্রয়োজন হবে।</li>
+        <li>Wallet balance সরাসরি Browser থেকে পরিবর্তন করা যাবে না।</li>
+        <li>AI কখনো নিজে থেকে অর্থ, নিরাপত্তা বা Admin authority নিয়ন্ত্রণ করবে না।</li>
+        <li>ব্যবহারকারীর ব্যক্তিগত তথ্য অনুমতি ছাড়া অন্য পেজে প্রকাশ করা যাবে না।</li>
+        <li>Backup ও Recovery বাস্তবে পরীক্ষা না করে সক্রিয় বলা যাবে না।</li>
+      </ul>
+    </section>
+
+    <footer>
+      Zemivo Social Platform · Core Foundation<br>
+      Connect · Create · Explore the World
+    </footer>
+
+  </main>
+</body>
+</html>
