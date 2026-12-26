@@ -1,0 +1,24 @@
+/* Zemivo shared depth system — progressive enhancement, no layout overrides */
+:root{--zemivo-depth-shadow:0 10px 28px rgba(2,12,27,.14);--zemivo-depth-shadow-hover:0 18px 38px rgba(2,12,27,.22)}
+@media (hover:hover) and (pointer:fine){
+  button,.button,[role="button"],.card,.glass-card,.panel,.modal,.post-card,.product-card{
+    transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+    transform-style:preserve-3d;
+  }
+  button:hover,.button:hover,[role="button"]:hover{
+    transform:translateY(-2px) perspective(900px) rotateX(1deg);
+    box-shadow:var(--zemivo-depth-shadow-hover);
+  }
+  .card:hover,.glass-card:hover,.panel:hover,.post-card:hover,.product-card:hover{
+    transform:translateY(-2px) perspective(1200px) rotateX(.45deg);
+    box-shadow:var(--zemivo-depth-shadow);
+  }
+}
+:where(button,.button,[role="button"],a,input,select,textarea):focus-visible{
+  outline:3px solid rgba(34,211,238,.72);outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  button,.button,[role="button"],.card,.glass-card,.panel,.modal,.post-card,.product-card{
+    transition:none!important;transform:none!important;scroll-behavior:auto!important;
+  }
+}
