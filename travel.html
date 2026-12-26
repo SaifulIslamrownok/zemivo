@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zemivo Travel</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
@@ -14,114 +13,63 @@ header{background:#111827;color:white;padding:20px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #d5dbe5;border-radius:10px}
 button{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
-.result{background:#f8fafc;padding:15px;border-radius:12px;margin-top:12px}
+.result{background:#f8fafc;padding:15px;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}
 </style>
-  <link rel="stylesheet" href="zemivo-3d-system.css">
+<link rel="stylesheet" href="zemivo-3d-system.css">
 </head>
-
 <body>
-
-<header>
-<h1>🎫 Zemivo Travel</h1>
-<p>Ticket & Hotel Booking</p>
-</header>
-
-<div class="container">
-
-<div class="card">
+<header><h1>🎫 Zemivo Travel</h1><p>Ticket & Hotel Booking</p></header>
+<main class="container">
+<section class="card">
 <h2>✈️ Ticket Search</h2>
-
-<input id="from" placeholder="From">
-<input id="to" placeholder="To">
-<input id="travelDate" type="date">
-
-<select id="ticketType">
-<option>Flight</option>
-<option>Bus</option>
-<option>Train</option>
-<option>Launch</option>
-</select>
-
-<button onclick="searchTicket()">Search Ticket</button>
-
-<div id="ticketResult"></div>
-</div>
-
-
-<div class="card">
+<label for="from">From</label><input id="from" autocomplete="off">
+<label for="to">To</label><input id="to" autocomplete="off">
+<label for="travelDate">Travel date</label><input id="travelDate" type="date">
+<label for="ticketType">Transport</label>
+<select id="ticketType"><option>Flight</option><option>Bus</option><option>Train</option><option>Launch</option></select>
+<button type="button" id="ticketSearch">Search Ticket</button>
+<div id="ticketResult" aria-live="polite"></div>
+</section>
+<section class="card">
 <h2>🏨 Hotel Search</h2>
-
-<input id="city" placeholder="City / Destination">
-<input id="checkin" type="date">
-<input id="checkout" type="date">
-
-<select>
-<option>1 Room — 2 Guests</option>
-<option>1 Room — 1 Guest</option>
-<option>2 Rooms — 4 Guests</option>
-</select>
-
-<button onclick="searchHotel()">Search Hotel</button>
-
-<div id="hotelResult"></div>
-</div>
-
-
-<div class="card">
-<h2>📋 Future Booking System</h2>
-
-<p>Search</p>
-<p>Availability</p>
-<p>Price Comparison</p>
-<p>Secure Booking</p>
-<p>Payment</p>
-<p>Booking Confirmation</p>
-
-</div>
-
-</div>
-
+<label for="city">City / Destination</label><input id="city" autocomplete="off">
+<label for="checkin">Check-in</label><input id="checkin" type="date">
+<label for="checkout">Check-out</label><input id="checkout" type="date">
+<label for="rooms">Rooms and guests</label>
+<select id="rooms"><option>1 Room — 2 Guests</option><option>1 Room — 1 Guest</option><option>2 Rooms — 4 Guests</option></select>
+<button type="button" id="hotelSearch">Search Hotel</button>
+<div id="hotelResult" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>📋 Booking System Status</h2>
+<p>এই পেজে এখন শুধু ডেমো সার্চ চলে। বাস্তব টিকিট/হোটেল availability, মূল্য, booking বা payment সংযুক্ত নয়। কোনো বুকিং সম্পন্ন হয়েছে বলে দেখানো হবে না।</p>
+</section>
+</main>
 <script>
-
-function searchTicket(){
-
-let from=document.getElementById("from").value;
-let to=document.getElementById("to").value;
-let date=document.getElementById("travelDate").value;
-
-if(!from || !to || !date){
-alert("From, To এবং Date দিন");
-return;
+const byId=id=>document.getElementById(id);
+function showResult(target,title,rows){
+  const box=byId(target); box.replaceChildren();
+  const card=document.createElement("div"); card.className="result";
+  const heading=document.createElement("strong"); heading.textContent=title; card.append(heading);
+  for(const [label,value] of rows){
+    const p=document.createElement("p"); p.textContent=label+": "+value; card.append(p);
+  }
+  const note=document.createElement("p"); note.textContent="ডেমো ফলাফল—এটি বাস্তব availability বা booking নয়।"; card.append(note);
+  box.append(card);
 }
-
-document.getElementById("ticketResult").innerHTML=`
-<div class="result">
-<b>🔎 Ticket Search</b>
-<p>${from} → ${to}</p>
-<p>Date: ${date}</p>
-<p>বর্তমানে এটি Demo Search.</p>
-</div>`;
-}
-
-
-function searchHotel(){
-
-let city=document.getElementById("city").value;
-
-if(!city){
-alert("Destination লিখুন");
-return;
-}
-
-document.getElementById("hotelResult").innerHTML=`
-<div class="result">
-<b>🏨 Hotel Search</b>
-<p>Destination: ${city}</p>
-<p>বর্তমানে এটি Demo Search.</p>
-</div>`;
-}
-
+byId("ticketSearch").addEventListener("click",()=>{
+  const from=byId("from").value.trim(),to=byId("to").value.trim(),date=byId("travelDate").value;
+  if(!from||!to||!date){byId("ticketResult").textContent="From, To এবং Date দিন।";return;}
+  if(from.toLocaleLowerCase()===to.toLocaleLowerCase()){byId("ticketResult").textContent="শুরুর স্থান ও গন্তব্য আলাদা হতে হবে।";return;}
+  if(date<new Date().toISOString().slice(0,10)){byId("ticketResult").textContent="অতীতের তারিখ নির্বাচন করা যাবে না।";return;}
+  showResult("ticketResult","🔎 Ticket Search",[["Route",from+" → "+to],["Date",date],["Type",byId("ticketType").value]]);
+});
+byId("hotelSearch").addEventListener("click",()=>{
+  const city=byId("city").value.trim(),checkin=byId("checkin").value,checkout=byId("checkout").value;
+  if(!city||!checkin||!checkout){byId("hotelResult").textContent="Destination, check-in ও check-out দিন।";return;}
+  if(checkout<=checkin){byId("hotelResult").textContent="Check-out তারিখ Check-in-এর পরে হতে হবে।";return;}
+  showResult("hotelResult","🏨 Hotel Search",[["Destination",city],["Check-in",checkin],["Check-out",checkout],["Rooms",byId("rooms").value]]);
+});
 </script>
-
 </body>
 </html>
