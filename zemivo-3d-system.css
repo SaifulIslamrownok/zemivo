@@ -43,3 +43,47 @@
     scroll-behavior:auto!important;
   }
 }
+
+/* Accessible tactile interaction layer: touch, mouse, keyboard and reduced-motion safe. */
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],summary){
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):not(:disabled):not([aria-disabled="true"]){
+  cursor:pointer;
+  will-change:transform;
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):focus-visible{
+  outline:3px solid rgba(34,211,238,.9);
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(34,211,238,.16),var(--zemivo-depth-shadow);
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"])[aria-pressed="true"],
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"])[aria-expanded="true"]{
+  box-shadow:var(--zemivo-depth-shadow-press);
+}
+:where(.interactive-card,[data-interactive="true"]){
+  transform:translateZ(0);
+  transform-style:preserve-3d;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  :where(.interactive-card,[data-interactive="true"]):hover{
+    transform:translateY(-3px) perspective(1000px) rotateX(.6deg);
+    box-shadow:var(--zemivo-depth-shadow-hover);
+  }
+}
+@media (pointer:coarse){
+  :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){
+    min-height:40px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],summary,.interactive-card,[data-interactive="true"]){
+    will-change:auto;
+    transition:none!important;
+    animation:none!important;
+  }
+}
