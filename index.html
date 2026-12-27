@@ -1457,8 +1457,91 @@ select{
     font-size:24px;
   }
 }
+
+/* =========================================
+   ZEMIVO FLOATING WORLD — HOME / FEED
+   Original CSS-built sky-island environment.
+   Decorative only: existing page behavior stays intact.
+========================================= */
+html,body{min-height:100%;background:#b9e6f5;}
+body[data-zemivo-page="true"]{
+  position:relative;
+  isolation:isolate;
+  color:#102b43;
+  background:linear-gradient(180deg,#70c5eb 0%,#b9e7f5 42%,#e9f7f8 100%) fixed;
+}
+.zemivo-world-scene{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.78) 0 4%,transparent 27%),
+    linear-gradient(180deg,#56b6e7 0%,#a8def0 48%,#e8f5f3 100%);
+}
+.zemivo-world-scene:before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 8% 56%,rgba(255,255,255,.78) 0 5%,transparent 22%),
+    radial-gradient(ellipse at 94% 48%,rgba(255,255,255,.68) 0 6%,transparent 23%),
+    radial-gradient(ellipse at 50% 78%,rgba(255,255,255,.52) 0 7%,transparent 28%);
+}
+.zw-sun{position:absolute;width:210px;height:210px;right:12%;top:7%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,225,.9),rgba(255,242,185,.25) 58%,transparent 72%);filter:blur(2px);}
+.zw-cloud{position:absolute;width:260px;height:65px;border-radius:60px;background:rgba(255,255,255,.64);filter:blur(9px);box-shadow:45px 12px 32px rgba(255,255,255,.35),-35px 10px 25px rgba(255,255,255,.3);}
+.zw-cloud:before,.zw-cloud:after{content:"";position:absolute;border-radius:50%;background:inherit;}
+.zw-cloud:before{width:105px;height:105px;left:38px;top:-48px}.zw-cloud:after{width:135px;height:125px;right:35px;top:-61px}
+.zw-cloud-a{left:-55px;top:25%;transform:scale(.9)}.zw-cloud-b{right:-75px;top:57%;transform:scale(1.12)}.zw-cloud-c{left:35%;top:72%;transform:scale(.72);opacity:.75}
+.zw-mountain{position:absolute;bottom:16%;width:75%;height:35%;opacity:.45;clip-path:polygon(0 100%,18% 28%,28% 62%,45% 0,60% 56%,75% 20%,100% 100%);background:linear-gradient(145deg,#7bb8b3,#527f91 65%,#416b80);}
+.zw-mountain-a{left:-16%;transform:scale(.9)}.zw-mountain-b{right:-25%;bottom:19%;transform:scale(.72);opacity:.34}
+.zw-island{position:absolute;width:clamp(190px,28vw,390px);height:180px;filter:drop-shadow(0 24px 22px rgba(27,74,94,.24));}
+.zw-island:before{content:"";position:absolute;left:4%;right:4%;top:42%;height:48%;clip-path:polygon(0 0,100% 0,82% 48%,66% 100%,32% 83%,15% 42%);background:linear-gradient(155deg,#765d48,#3c5148 65%,#263f43);}
+.zw-island:after{content:"";position:absolute;left:0;right:0;top:34%;height:34%;border-radius:50%;background:linear-gradient(180deg,#8bd17c,#398b69 70%,#286b5d);box-shadow:inset 0 8px 12px rgba(255,255,255,.35);}
+.zw-island-back{left:37%;top:16%;transform:scale(.72);opacity:.78}
+.zw-island-left{left:-7%;top:48%;transform:scale(.83)}
+.zw-island-right{right:-8%;top:35%;transform:scale(.9)}
+.zw-waterfall{position:absolute;z-index:2;left:54%;top:62%;width:17px;height:100px;border-radius:0 0 60% 60%;background:linear-gradient(90deg,rgba(194,246,255,.25),rgba(231,253,255,.92),rgba(98,196,228,.35));filter:blur(1px);transform:skew(-8deg);box-shadow:0 24px 22px rgba(137,223,244,.35);}
+.zw-temple{position:absolute;z-index:3;left:48%;top:12%;width:58px;height:32px;background:linear-gradient(90deg,#d8c49b,#fff0c8,#a98b62);clip-path:polygon(0 100%,12% 38%,28% 38%,50% 0,72% 38%,88% 38%,100% 100%);}
+.zw-temple:after{content:"";position:absolute;left:10px;right:10px;bottom:-15px;height:24px;background:#d9c9a7;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);}
+.zw-tree{position:absolute;z-index:3;left:22%;top:8%;width:45px;height:60px;background:radial-gradient(ellipse at 50% 30%,#b9e77c 0 20%,#438c58 65%);border-radius:50% 50% 35% 35%;}
+.zw-balloon{position:absolute;width:48px;height:62px;border-radius:50% 50% 45% 45%;background:repeating-linear-gradient(90deg,#f9d66b 0 10px,#e97858 10px 20px);box-shadow:inset -8px -5px 12px rgba(65,54,45,.18),0 8px 18px rgba(37,75,94,.18);animation:zw-float 8s ease-in-out infinite;}
+.zw-balloon:after{content:"";position:absolute;left:21px;top:57px;width:7px;height:13px;border-left:1px solid #765d48;border-right:1px solid #765d48;}
+.zw-balloon i{position:absolute;left:17px;top:69px;width:15px;height:12px;background:#9a704b;border-radius:2px 2px 4px 4px;}
+.zw-balloon-a{right:25%;top:24%}.zw-balloon-b{left:18%;top:12%;transform:scale(.65);animation-delay:-3s}
+@keyframes zw-float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+/* Readable translucent surfaces over the scenic background. */
+.topbar,.panel,.card,.mind-card,.post,.right .card,.sidebar,.sheet,.draft-sheet,.menu{
+  background:rgba(248,253,255,.82)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 12px 30px rgba(24,73,99,.16),inset 0 1px 0 rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+.topbar{background:rgba(245,252,255,.78)!important}
+.layout{position:relative;z-index:1}
+.post,.mind-card,.right .card,.sidebar{transform:translateZ(0);border-radius:19px}
+.brand{ text-shadow:0 2px 0 rgba(255,255,255,.75),0 5px 14px rgba(18,83,120,.18)}
+@media(max-width:900px){.zw-island-back{left:26%;top:14%}.zw-island-right{right:-22%}.zw-island-left{left:-24%}}
+@media(max-width:520px){
+  .zw-island{opacity:.58}
+  .zw-island-back{left:16%;top:12%;transform:scale(.58)}
+  .zw-island-left{left:-45%;top:47%;transform:scale(.62)}
+  .zw-island-right{right:-48%;top:34%;transform:scale(.66)}
+  .zw-cloud{opacity:.55}
+  .zw-balloon{transform:scale(.72)}
+  .topbar{backdrop-filter:blur(14px)}
+}
+@media(prefers-reduced-motion:reduce){.zw-balloon{animation:none}}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
-</head>  <body data-zemivo-page="true">  <!-- =========================  
+</head>  <body data-zemivo-page="true">
+  <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
+  <div class="zemivo-world-scene" aria-hidden="true">
+    <div class="zw-sun"></div>
+    <div class="zw-cloud zw-cloud-a"></div><div class="zw-cloud zw-cloud-b"></div><div class="zw-cloud zw-cloud-c"></div>
+    <div class="zw-mountain zw-mountain-a"></div><div class="zw-mountain zw-mountain-b"></div>
+    <div class="zw-island zw-island-back"><i class="zw-temple"></i><i class="zw-waterfall"></i></div>
+    <div class="zw-island zw-island-left"><i class="zw-tree"></i><i class="zw-waterfall"></i></div>
+    <div class="zw-island zw-island-right"><i class="zw-temple"></i><i class="zw-waterfall"></i></div>
+    <div class="zw-balloon zw-balloon-a"><i></i></div><div class="zw-balloon zw-balloon-b"><i></i></div>
+  </div>
+  <!-- =========================  
      TOP BAR  
 ========================= -->  <header class="topbar">    <div class="brand">Zemivo</div>  <input  
 id="search"  
