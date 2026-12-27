@@ -7,7 +7,9 @@ const pages=[
 ["Groups","groups.html","◎"],["Events","events.html","▦"],["Messenger","messenger.html","✉"],
 ["Notifications","notifications.html","♢"],["Search","search.html","⌕"],["Profile","profile.html","◉"],
 ["Marketplace","marketplace.html","▣"],["Saved","saved.html","▤"],["Insights","insights.html","▥"],
-["Referrals","referrals.html","↗"],["Settings","settings.html","⚙"]
+["Referrals","referrals.html","↗"],["AI Business","ai-business.html","✦"],["Health AI","Health.html","⚕"],
+["Education AI","education.html","🎓"],["Zemivo Search","Zemivo search.html","⌕"],["Help Center","help-center.html","?"],
+["Settings","settings.html","⚙"]
 ].filter(x=>x[1]!==location.pathname.split("/").pop() || x[1]==="index.html");
 const style=document.createElement("style");
 style.textContent=`
