@@ -1607,6 +1607,26 @@ body[data-zemivo-page="true"]{background:#8ed0ec!important;}
 }
 
 
+
+/* FINAL GLASS TRANSPARENCY TUNING */
+
+/* FINAL GLASS TRANSPARENCY TUNING — reveal more of the aerial world */
+.post,.mind-card,.panel,.right .card,.sidebar{
+ background:rgba(246,253,255,.30)!important;
+ backdrop-filter:blur(5px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(5px) saturate(145%)!important;
+ border-color:rgba(255,255,255,.72)!important;
+}
+.post .comment,.post .comment-item,.comment-bubble,.reply-bubble{
+ background:rgba(250,253,255,.68)!important;
+ backdrop-filter:blur(7px)!important;
+ -webkit-backdrop-filter:blur(7px)!important;
+}
+.post{box-shadow:0 14px 34px rgba(17,70,96,.13),inset 0 1px 0 rgba(255,255,255,.8)!important}
+@media(max-width:520px){
+ .post,.mind-card,.panel,.right .card,.sidebar{background:rgba(246,253,255,.26)!important}
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
