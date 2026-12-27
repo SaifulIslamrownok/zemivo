@@ -1506,6 +1506,32 @@ body[data-zemivo-page="true"]{
 .zw-balloon-a{right:25%;top:24%}.zw-balloon-b{left:18%;top:12%;transform:scale(.65);animation-delay:-3s}
 @keyframes zw-float{0%,100%{translate:0 0}50%{translate:0 -13px}}
 
+/* Readable translucent surfaces over the scenic background. */
+.topbar,.panel,.card,.mind-card,.post,.right .card,.sidebar,.sheet,.draft-sheet,.menu{
+  background:rgba(248,253,255,.82)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 12px 30px rgba(24,73,99,.16),inset 0 1px 0 rgba(255,255,255,.82)!important;
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+.topbar{background:rgba(245,252,255,.78)!important}
+.layout{position:relative;z-index:1}
+.post,.mind-card,.right .card,.sidebar{transform:translateZ(0);border-radius:19px}
+.brand{ text-shadow:0 2px 0 rgba(255,255,255,.75),0 5px 14px rgba(18,83,120,.18)}
+@media(max-width:900px){.zw-island-back{left:26%;top:14%}.zw-island-right{right:-22%}.zw-island-left{left:-24%}}
+@media(max-width:520px){
+  .zw-island{opacity:.58}
+  .zw-island-back{left:16%;top:12%;transform:scale(.58)}
+  .zw-island-left{left:-45%;top:47%;transform:scale(.62)}
+  .zw-island-right{right:-48%;top:34%;transform:scale(.66)}
+  .zw-cloud{opacity:.55}
+  .zw-balloon{transform:scale(.72)}
+  .topbar{backdrop-filter:blur(14px)}
+}
+@media(prefers-reduced-motion:reduce){.zw-balloon{animation:none}}
+
+
+/* FINAL FLOATING WORLD VISIBILITY OVERRIDES */
 /* FIX: keep the full aerial world in front of the body background. */
 .zemivo-world-scene{z-index:0!important;display:block!important;opacity:1!important;}
 .topbar,.layout{position:relative;z-index:2!important;}
@@ -1580,29 +1606,6 @@ body[data-zemivo-page="true"]{background:#8ed0ec!important;}
  .topbar,.panel,.card,.mind-card,.post,.right .card,.sidebar{background:rgba(248,253,255,.55)!important}
 }
 
-/* Readable translucent surfaces over the scenic background. */
-.topbar,.panel,.card,.mind-card,.post,.right .card,.sidebar,.sheet,.draft-sheet,.menu{
-  background:rgba(248,253,255,.82)!important;
-  border:1px solid rgba(255,255,255,.78)!important;
-  box-shadow:0 12px 30px rgba(24,73,99,.16),inset 0 1px 0 rgba(255,255,255,.82)!important;
-  backdrop-filter:blur(18px) saturate(135%);
-  -webkit-backdrop-filter:blur(18px) saturate(135%);
-}
-.topbar{background:rgba(245,252,255,.78)!important}
-.layout{position:relative;z-index:1}
-.post,.mind-card,.right .card,.sidebar{transform:translateZ(0);border-radius:19px}
-.brand{ text-shadow:0 2px 0 rgba(255,255,255,.75),0 5px 14px rgba(18,83,120,.18)}
-@media(max-width:900px){.zw-island-back{left:26%;top:14%}.zw-island-right{right:-22%}.zw-island-left{left:-24%}}
-@media(max-width:520px){
-  .zw-island{opacity:.58}
-  .zw-island-back{left:16%;top:12%;transform:scale(.58)}
-  .zw-island-left{left:-45%;top:47%;transform:scale(.62)}
-  .zw-island-right{right:-48%;top:34%;transform:scale(.66)}
-  .zw-cloud{opacity:.55}
-  .zw-balloon{transform:scale(.72)}
-  .topbar{backdrop-filter:blur(14px)}
-}
-@media(prefers-reduced-motion:reduce){.zw-balloon{animation:none}}
 
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
