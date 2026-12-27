@@ -1665,6 +1665,83 @@ body[data-zemivo-page="true"]{background:#8ed0ec!important;}
   .zemivo-3d-nav{gap:8px!important}
 }
 
+
+/* ZEMIVO TEXT-ON-SCENERY FINAL FIX */
+
+/* ZEMIVO TEXT-ON-SCENERY FINAL FIX
+   Content sits directly in the floating world; retain controls and readable text. */
+body[data-zemivo-page="true"]{
+  background:transparent!important;
+}
+.zemivo-world-scene{
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+.topbar,.layout{
+  position:relative!important;
+  z-index:2!important;
+}
+/* Remove large display slabs around the composer, feed and empty state. */
+.topbar,
+.mind-card,
+.panel,
+.card.empty,
+.post,
+.right .card,
+.sidebar{
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+/* Keep the composer itself readable without restoring a large panel. */
+.mind-button{
+  background:rgba(250,254,255,.78)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 7px 20px rgba(12,65,94,.18),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  color:#34465a!important;
+  backdrop-filter:blur(5px)!important;
+  -webkit-backdrop-filter:blur(5px)!important;
+}
+/* Keep comment text distinct, while exposing the scenery around it. */
+.comment,.comment-item,.comment-bubble,.reply-bubble{
+  background:rgba(248,253,255,.58)!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  box-shadow:0 4px 12px rgba(15,65,91,.09)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
+/* The empty-state message is text in the world, not a card. */
+.card.empty{
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#173b58!important;
+  text-shadow:0 1px 2px rgba(255,255,255,.72);
+}
+.card.empty h3,.card.empty p,.card.empty div{
+  color:#173b58!important;
+  text-shadow:0 1px 3px rgba(255,255,255,.85),0 2px 9px rgba(255,255,255,.45);
+}
+/* No large opaque surface should cover the islands, waterfalls or sky. */
+.post,.mind-card,.card.empty{
+  outline:0!important;
+  border-radius:0!important;
+}
+@media(max-width:600px){
+  .topbar{padding:8px 12px!important}
+  .layout{padding:8px!important}
+  .mind-card{margin-bottom:10px!important;padding:6px 0!important}
+  .card.empty{padding:24px 10px!important}
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
