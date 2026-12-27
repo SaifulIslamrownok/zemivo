@@ -1457,7 +1457,8 @@ select{
     font-size:24px;
   }
 }
-</style>  </head>  <body>  <!-- =========================  
+</style>    <link rel="stylesheet" href="zemivo-3d-system.css">
+</head>  <body>  <!-- =========================  
      TOP BAR  
 ========================= -->  <header class="topbar">    <div class="brand">Zemivo</div>  <input  
 id="search"  
@@ -4694,5 +4695,7 @@ window.zemivoDb = getFirestore(app);
   onAuthStateChanged(auth, (user) => {  
     window.zemivoCurrentUser = user || null;  
   });  
-</script>  </body>  
+</script>  
+<script src="zemivo-navigation.js" defer></script>
+</body>  
 </html>  

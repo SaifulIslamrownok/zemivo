@@ -156,6 +156,7 @@ button:disabled{
 
 </style>
 
+  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>
 
 <body>
@@ -366,9 +367,9 @@ const ZemivoCheckInPage = Object.freeze({
         */
 
         showStatus(
-          "Checked in at " +
+          "Location preview: " +
           location +
-          "!",
+          ". This has not been saved or shared yet.",
           "success"
         );
 
@@ -458,5 +459,7 @@ ZemivoCheckInPage.init();
 </script>
 
 
+
+<script src="zemivo-navigation.js" defer></script>
 </body>
 </html>

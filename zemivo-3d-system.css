@@ -1,0 +1,89 @@
+/* Zemivo shared depth system — responsive, accessible progressive enhancement */
+:root{
+  --zemivo-depth-shadow:0 5px 14px rgba(2,12,27,.16),inset 0 1px 0 rgba(255,255,255,.16);
+  --zemivo-depth-shadow-hover:0 12px 26px rgba(2,12,27,.22),inset 0 1px 0 rgba(255,255,255,.2);
+  --zemivo-depth-shadow-press:0 2px 5px rgba(2,12,27,.2),inset 0 2px 5px rgba(0,0,0,.12);
+}
+/* Buttons get depth on touch and desktop; no JavaScript or layout dependency. */
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){
+  transform:translateZ(0);
+  transform-style:preserve-3d;
+  box-shadow:var(--zemivo-depth-shadow);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):active{
+  transform:translateY(2px) scale(.985);
+  box-shadow:var(--zemivo-depth-shadow-press);
+  filter:brightness(.97);
+}
+@media (hover:hover) and (pointer:fine){
+  :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):hover{
+    transform:translateY(-2px) perspective(900px) rotateX(1.2deg);
+    box-shadow:var(--zemivo-depth-shadow-hover);
+    filter:brightness(1.035);
+  }
+  .card:hover,.glass-card:hover,.panel:hover,.post-card:hover,.product-card:hover{
+    box-shadow:var(--zemivo-depth-shadow);
+  }
+}
+:where(button,.button,[role="button"],a,input,select,textarea):focus-visible{
+  outline:3px solid rgba(34,211,238,.78);
+  outline-offset:3px;
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):disabled{
+  cursor:not-allowed;
+  filter:saturate(.55);
+  box-shadow:none;
+}
+@media (prefers-reduced-motion:reduce){
+  :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],.card,.glass-card,.panel,.modal,.post-card,.product-card){
+    transition:none!important;
+    transform:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* Accessible tactile interaction layer: touch, mouse, keyboard and reduced-motion safe. */
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],summary){
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):not(:disabled):not([aria-disabled="true"]){
+  cursor:pointer;
+  will-change:transform;
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):focus-visible{
+  outline:3px solid rgba(34,211,238,.9);
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(34,211,238,.16),var(--zemivo-depth-shadow);
+}
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"])[aria-pressed="true"],
+:where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"])[aria-expanded="true"]{
+  box-shadow:var(--zemivo-depth-shadow-press);
+}
+:where(.interactive-card,[data-interactive="true"]){
+  transform:translateZ(0);
+  transform-style:preserve-3d;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  :where(.interactive-card,[data-interactive="true"]):hover{
+    transform:translateY(-3px) perspective(1000px) rotateX(.6deg);
+    box-shadow:var(--zemivo-depth-shadow-hover);
+  }
+}
+@media (pointer:coarse){
+  :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){
+    min-height:40px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :where(button,.button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"],summary,.interactive-card,[data-interactive="true"]){
+    will-change:auto;
+    transition:none!important;
+    animation:none!important;
+  }
+}
