@@ -1627,6 +1627,44 @@ body[data-zemivo-page="true"]{background:#8ed0ec!important;}
  .post,.mind-card,.panel,.right .card,.sidebar{background:rgba(246,253,255,.26)!important}
 }
 
+
+/* ZEMIVO SCENERY-INTEGRATED HEADER */
+
+/* ZEMIVO SCENERY-INTEGRATED HEADER
+   Remove the solid top display slab; keep logo and working navigation floating over the world. */
+.topbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:60!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.brand{
+  color:#075ca8!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 3px 12px rgba(255,255,255,.7),0 5px 16px rgba(13,65,105,.28)!important;
+}
+.search{
+  background:rgba(250,254,255,.48)!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  box-shadow:0 5px 16px rgba(19,77,105,.13),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+}
+.zemivo-3d-nav{background:transparent!important}
+.z3d-icon{
+  border-color:rgba(255,255,255,.65)!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.55),inset 0 -5px 10px rgba(0,0,0,.15),0 7px 0 rgba(0,0,0,.12),0 12px 20px rgba(0,0,0,.16)!important;
+}
+@media(max-width:600px){
+  .topbar{padding:8px 12px!important;min-height:60px!important;height:auto!important;gap:10px!important}
+  .brand{flex:none!important}
+  .zemivo-3d-nav{gap:8px!important}
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
