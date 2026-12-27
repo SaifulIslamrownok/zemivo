@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zemivo 3D World Preview</title>
+<style>
+:root{--glass:rgba(10,35,92,.48);--line:rgba(191,235,255,.72);--cyan:#62efff;--gold:#ffe36a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff;background:linear-gradient(#087bc4 0%,#67c9f3 43%,#e3f7ff 70%,#4eaf75 100%);overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 24%,#fff9 0 2%,transparent 34%),linear-gradient(180deg,#0875c7,#8bdcff 65%,#b9edff)}
+.sun{position:fixed;width:190px;height:190px;border-radius:50%;top:9%;right:12%;background:radial-gradient(circle,#fff 0 5%,#fff7a8 9%,#ffda64 35%,#ffb43a00 70%);filter:blur(2px);z-index:-2}
+.cloud{position:fixed;width:260px;height:60px;background:#fff9;border-radius:100px;filter:blur(2px);z-index:-1;box-shadow:35px -25px 0 5px #fff9,85px 4px 0 10px #fff8;animation:drift 34s linear infinite}
+.c1{top:22%;left:-80px}.c2{top:58%;right:-110px;transform:scale(.8);animation-duration:42s}
+@keyframes drift{to{translate:110vw 0}}
+header,.glass{background:linear-gradient(135deg,rgba(15,71,156,.76),rgba(16,32,96,.44));border:1.5px solid var(--line);box-shadow:inset 0 2px 14px #ffffff55,0 12px 35px #003c7770,0 0 18px #65eaff66;backdrop-filter:blur(14px);border-radius:24px}
+header{position:sticky;top:10px;margin:10px auto;width:min(1500px,96%);padding:12px 18px;display:flex;align-items:center;gap:18px;z-index:5}
+.logo{font-size:clamp(22px,3vw,34px);font-weight:1000;text-shadow:0 3px 0 #17468b,0 6px 12px #001b55}.nav{display:flex;gap:9px;flex:1;justify-content:center;flex-wrap:wrap}.nav a,.pill{color:white;text-decoration:none;padding:10px 14px;border-radius:16px;background:linear-gradient(#54cfff,#1760c5 60%,#123b91);border:1px solid #b7f5ff;box-shadow:inset 0 2px 6px #fff9,0 5px 0 #082d70,0 8px 12px #001d5577;font-weight:800}
+main{width:min(1420px,94%);margin:30px auto 80px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}.world{min-height:410px;position:relative;overflow:hidden;padding:28px;display:flex;align-items:center}.world:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#052c68aa,#052c6833 60%,transparent),radial-gradient(ellipse at 70% 90%,#54d5a7aa,transparent 45%)}
+.headline{position:relative;z-index:2;max-width:520px}.headline h1{font-size:clamp(42px,7vw,86px);line-height:.95;margin:0 0 14px;color:#ffdf48;text-shadow:0 4px #9a4d00,0 8px 0 #17448b,0 14px 20px #001c55}.headline p{font-size:clamp(18px,2vw,25px);font-weight:800;text-shadow:0 3px 8px #00234d}.balloon{position:absolute;right:13%;top:8%;width:130px;height:165px;filter:drop-shadow(0 14px 12px #00365a66);animation:float 5s ease-in-out infinite}.envelope{height:120px;border-radius:50% 50% 42% 42%;background:repeating-linear-gradient(90deg,#ffcc38 0 28px,#ef4b45 28px 56px);border:5px solid #ffe9a0;box-shadow:inset -12px -8px 0 #a9354488}.basket{margin:0 auto;width:42px;height:32px;background:#a9672c;border:3px solid #ffe2a0;border-radius:4px 4px 10px 10px}.rope{height:24px;width:60px;margin:auto;border-left:3px solid #9b632d;border-right:3px solid #9b632d}
+.island{position:absolute;bottom:0;right:4%;width:48%;height:46%;background:linear-gradient(#50c76b 0 25%,#7a5a43 26% 65%,#354b67 66%);clip-path:polygon(0 0,100% 0,83% 35%,64% 100%,35% 75%,15% 38%);filter:drop-shadow(0 18px 12px #003c5c88)}
+.temple{position:absolute;right:18%;bottom:28%;font-size:clamp(50px,8vw,100px);filter:drop-shadow(0 8px 5px #173b56)}
+.coinpath{position:absolute;right:27%;bottom:18%;font-size:30px;letter-spacing:10px;transform:rotate(-15deg)}
+.side{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}.side h2{margin:0;color:#fff4a4;text-shadow:0 3px 8px #001b55}.feature{padding:13px;border-radius:17px;background:#ffffff20;border:1px solid #d7f7ff66;font-weight:750}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}.tile{padding:18px 12px;text-align:center;border-radius:22px;background:linear-gradient(145deg,#39d5ff,#1744b4 72%);border:2px solid #b8f7ff;box-shadow:inset 0 3px 12px #fff9,0 8px 0 #082d70,0 15px 20px #00245b66;font-size:18px;font-weight:900}.tile b{display:block;font-size:36px;margin-bottom:5px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.lower .glass{padding:20px;min-height:150px}.lower h2{margin:0 0 10px;color:#fff2a2}.copy{font-size:17px;line-height:1.65}
+footer{position:fixed;bottom:10px;left:50%;translate:-50% 0;width:min(1200px,94%);padding:12px;display:flex;justify-content:space-around;gap:8px;z-index:5;flex-wrap:wrap}
+@keyframes float{50%{transform:translateY(-18px) rotate(2deg)}}
+@media(max-width:800px){header{flex-wrap:wrap;justify-content:center}.nav{order:3;width:100%}.hero{grid-template-columns:1fr}.world{min-height:380px}.tiles{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.balloon{right:8%;transform:scale(.8)}footer{position:static;translate:0;margin:18px auto}}
+</style></head>
+<body><div class="sky"></div><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+<header><div class="logo">🌐 ZEMIVO</div><nav class="nav"><a href="#home">Home</a><a href="#social">Social</a><a href="#market">Marketplace</a><a href="#games">Gaming</a><a href="#ai">AI Tools</a></nav><span>🔎 Search</span><span>🔔</span></header>
+<main id="home"><section class="hero"><div class="world glass"><div class="headline"><h1>Zemivo</h1><p>এক জগৎ, বহু ভাষা—বিশ্বজুড়ে সংযোগ।</p><span class="pill">▶ পরিচিতিমূলক ভিডিও</span></div><div class="balloon"><div class="envelope"></div><div class="rope"></div><div class="basket"></div></div><div class="island"></div><div class="temple">🏯</div><div class="coinpath">🪙 🪙 🪙</div></div><aside class="side glass"><h2>✨ এক জায়গায় সবকিছু</h2><div class="feature">🌍 বন্ধু ও কমিউনিটির সঙ্গে যুক্ত হোন</div><div class="feature">🛍️ কেনাকাটা ও ব্যবসা</div><div class="feature">🎮 গেম ও পুরস্কার</div><div class="feature">🤖 AI সহকারী ও অনুবাদ</div></aside></section>
+<section class="tiles" id="social"><div class="tile"><b>👥</b>Social Feed</div><div class="tile" id="market"><b>🛒</b>Marketplace</div><div class="tile" id="games"><b>🎮</b>Gaming</div><div class="tile" id="ai"><b>🤖</b>AI Tools</div></section>
+<section class="lower"><div class="glass"><h2>📺 ভিডিও ও গল্প</h2><p class="copy">এখানে ভিডিও, গল্প ও শেখার বিষয়গুলো বড় এবং পরিষ্কার ডিসপ্লেতে দেখা যাবে।</p></div><div class="glass"><h2>🧭 পেজের কনটেন্ট</h2><p class="copy">প্রতিটি লেখা ও তথ্য গ্লাস প্যানেলের উপরে থাকবে, যাতে 3D পটভূমির মধ্যেও সহজে পড়া যায়।</p></div></section></main>
+<footer class="glass"><span>☰ Zemivo Menu</span><span>▦ All Pages</span><span>❔ Help</span><span>⚙ Settings</span><span>🌐 Language</span></footer>
+</body></html>
