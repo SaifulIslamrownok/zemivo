@@ -1742,6 +1742,42 @@ body[data-zemivo-page="true"]{
   .card.empty{padding:24px 10px!important}
 }
 
+
+/* ZEMIVO AERIAL SCENE POLISH — DEC 29 */
+
+/* ZEMIVO AERIAL SCENE POLISH — DEC 29
+   Keep all page copy inside the world; remove remaining solid header/composer slabs. */
+html,body{background:transparent!important}
+body[data-zemivo-page="true"]{background:transparent!important;overflow-x:hidden}
+.zemivo-world-scene{position:fixed!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
+.topbar{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.topbar .brand{color:#075ca8!important;text-shadow:0 1px 2px #fff,0 3px 12px rgba(255,255,255,.72)!important}
+.topbar .search{background:rgba(245,252,255,.28)!important;border:1px solid rgba(255,255,255,.58)!important;box-shadow:0 4px 14px rgba(18,67,91,.12)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+.topbar .nav button,.topbar .z3d-icon{background:rgba(255,255,255,.20)!important;border:1px solid rgba(255,255,255,.40)!important;box-shadow:0 7px 15px rgba(13,62,86,.15),inset 0 1px 0 rgba(255,255,255,.55)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+.layout{position:relative!important;z-index:2!important}
+.mind-card,.panel,.card.empty,.post,.right .card,.sidebar{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mind-card{padding:8px 0!important}
+.mind-button{background:rgba(248,253,255,.38)!important;border:1px solid rgba(255,255,255,.64)!important;color:#173b58!important;box-shadow:0 5px 15px rgba(15,69,97,.12),inset 0 1px 0 rgba(255,255,255,.55)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
+.card.empty{min-height:210px!important;justify-content:center!important;padding:24px 12px!important}
+.card.empty h3,.card.empty p,.card.empty div{color:#123b59!important;text-shadow:0 1px 2px rgba(255,255,255,.95),0 3px 12px rgba(255,255,255,.62)!important}
+.zw-cloud{opacity:.82!important;filter:blur(6px)!important}
+.zw-mountain{opacity:.34!important;filter:drop-shadow(0 12px 10px rgba(31,82,101,.18))}
+.zw-mountain-a{background:linear-gradient(145deg,#b8d7c9 0%,#729e9a 48%,#527d8b 100%)!important}
+.zw-mountain-b{background:linear-gradient(145deg,#d4e5d2 0%,#8bb4aa 52%,#547f8e 100%)!important}
+.zw-island{filter:drop-shadow(0 28px 24px rgba(20,65,78,.30))!important}
+.zw-island:before{background:linear-gradient(155deg,#8b7258 0%,#52614e 42%,#304b48 78%,#203d43 100%)!important}
+.zw-island:after{background:radial-gradient(ellipse at 25% 24%,#d1ef9c 0 7%,transparent 22%),radial-gradient(ellipse at 72% 32%,#a8df7c 0 12%,transparent 29%),radial-gradient(ellipse at 50% 72%,#277a59 0 16%,transparent 36%),linear-gradient(145deg,#a6df7e 0%,#55a96b 52%,#27735d 100%)!important;box-shadow:inset 0 9px 16px rgba(255,255,255,.52),inset 0 -12px 20px rgba(18,72,53,.32)!important}
+.zw-waterfall{width:22px!important;background:linear-gradient(90deg,rgba(151,224,247,.18),rgba(255,255,255,.98),rgba(91,185,224,.34))!important;filter:drop-shadow(0 8px 8px rgba(131,219,244,.35))!important}
+.zw-balloon{box-shadow:inset -8px -6px 13px rgba(65,54,45,.2),inset 4px 2px 8px rgba(255,255,255,.35),0 12px 22px rgba(25,65,86,.22)!important}
+@media(max-width:600px){
+ .topbar{padding:8px 12px!important;gap:8px!important}
+ .topbar .search{display:none!important}
+ .topbar .nav{gap:7px!important}
+ .topbar .nav button,.topbar .z3d-icon{padding:9px!important}
+ .mind-card{margin:0 0 8px!important}
+ .card.empty{min-height:190px!important}
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
