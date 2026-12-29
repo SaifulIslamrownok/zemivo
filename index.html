@@ -1955,6 +1955,52 @@ body[data-zemivo-page="true"]{background:transparent!important;overflow-x:hidden
  .card.empty{background:rgba(255,255,255,.08)!important}
 }
 
+
+/* ZEMIVO VIDEO-CLEAR SCENE MODE */
+
+/* ZEMIVO VIDEO-CLEAR SCENE MODE
+   Treat the floating world like a full-screen video: scenery stays unobstructed;
+   UI text floats lightly above it instead of sitting on opaque panels. */
+html,body{background:transparent!important}
+.zemivo-world-scene{
+ position:fixed!important;inset:0!important;z-index:0!important;
+ opacity:1!important;visibility:visible!important;pointer-events:none!important;
+}
+.layout{position:relative!important;z-index:2!important;background:transparent!important}
+.topbar{position:relative!important;z-index:5!important;background:transparent!important}
+.mind-card,.panel,.sidebar,.post,.card.empty,.right .card{
+ background:transparent!important;background-color:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.card.empty{
+ min-height:230px!important;padding:26px 10px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+.card.empty h3,.card.empty p,.card.empty div{
+ color:#123b57!important;
+ text-shadow:0 1px 2px rgba(255,255,255,.96),0 2px 8px rgba(255,255,255,.82),0 3px 16px rgba(255,255,255,.42)!important;
+}
+.zw-cloud{
+ background:rgba(255,255,255,.58)!important;
+ filter:blur(1px)!important;opacity:.52!important;
+ box-shadow:24px 8px 22px rgba(255,255,255,.18),-20px 7px 18px rgba(255,255,255,.14)!important;
+}
+.zw-mountain{opacity:1!important;filter:drop-shadow(0 12px 10px rgba(40,78,89,.24))!important}
+.zw-island{opacity:1!important;filter:drop-shadow(0 24px 18px rgba(29,67,72,.34))!important}
+.zw-waterfall{opacity:1!important}
+.zw-balloon{opacity:1!important}
+.mind-button,.topbar .search{
+ background:rgba(255,255,255,.48)!important;
+ border:1px solid rgba(255,255,255,.66)!important;
+ box-shadow:0 5px 14px rgba(28,74,96,.12),inset 0 1px 0 rgba(255,255,255,.62)!important;
+ backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important;
+}
+@media(max-width:600px){
+ .card.empty{min-height:210px!important;padding:22px 8px!important}
+ .zw-cloud{opacity:.42!important;filter:blur(.8px)!important}
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
