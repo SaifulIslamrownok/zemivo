@@ -2075,6 +2075,31 @@ body{overflow-x:hidden!important}
  .post{margin:12px 0 16px!important}
 }
 
+
+/* ZEMIVO COMPOSER FLOATS DIRECTLY ON WORLD */
+
+/* ZEMIVO COMPOSER FLOATS DIRECTLY ON WORLD
+   Remove only the large outer composer/dashboard slab.
+   Keep the avatar and text-entry pill as light floating glass controls. */
+.mind-card{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ padding:0!important;margin:12px 0 18px!important;
+}
+.mind-card:before,.mind-card:after{display:none!important;content:none!important}
+.mind-row{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:0!important;margin:0!important;
+}
+.mind-button{
+ background:rgba(238,250,255,.34)!important;
+ border:1px solid rgba(255,255,255,.58)!important;
+ border-radius:999px!important;
+ box-shadow:0 6px 18px rgba(17,69,99,.12),inset 0 1px 0 rgba(255,255,255,.62)!important;
+ backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important;
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
