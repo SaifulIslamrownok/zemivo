@@ -2100,6 +2100,54 @@ body{overflow-x:hidden!important}
  backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important;
 }
 
+
+/* ZEMIVO REAL SCENIC ARTWORK BACKGROUND */
+
+/* ZEMIVO REAL SCENIC ARTWORK BACKGROUND */
+html,body,body[data-zemivo-page="true"]{
+ background:transparent!important;
+}
+body[data-zemivo-page="true"]{
+ min-height:100vh!important;
+}
+.zemivo-world-scene{
+ position:fixed!important;inset:0!important;
+ z-index:0!important;display:block!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ overflow:hidden!important;pointer-events:none!important;
+ background-color:#58b9d8!important;
+ background-image:url("./assets/zemivo-floating-world.svg")!important;
+ background-position:center center!important;
+ background-size:cover!important;background-repeat:no-repeat!important;
+}
+.zemivo-world-scene>*{display:none!important}
+.layout{
+ position:relative!important;z-index:2!important;
+ background:transparent!important;
+}
+.layout>.sidebar,.layout>.right{display:none!important}
+.topbar{display:none!important}
+#feed,.feed,.mind-card,.post,.card,.panel{
+ position:relative!important;z-index:2!important;
+}
+.mind-card{
+ background:transparent!important;border:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+.mind-button{
+ background:rgba(244,252,255,.30)!important;
+ border:1px solid rgba(255,255,255,.62)!important;
+ backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important;
+}
+.post,.card,.panel{
+ background:rgba(236,250,255,.20)!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:0 12px 28px rgba(8,47,70,.12),inset 0 1px 0 rgba(255,255,255,.45)!important;
+ backdrop-filter:blur(3px) saturate(120%)!important;
+ -webkit-backdrop-filter:blur(3px) saturate(120%)!important;
+}
+
 </style>  <link rel="stylesheet" href="zemivo-3d-system.css">
 </head>  <body data-zemivo-page="true">
   <!-- ZEMIVO FLOATING WORLD — FEED PAGE -->
