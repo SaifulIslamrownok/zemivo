@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2560" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1468a8"/><stop offset=".28" stop-color="#38b9dc"/><stop offset=".62" stop-color="#9ce9ed"/><stop offset="1" stop-color="#f4f5dc"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff9cf" stop-opacity=".95"/><stop offset="1" stop-color="#fff9cf" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mount" x2=".2" y2="1"><stop stop-color="#c6e9e3"/><stop offset=".48" stop-color="#638fa0"/><stop offset="1" stop-color="#274d68"/></linearGradient>
+ <linearGradient id="mount2" x2="0" y2="1"><stop stop-color="#e0f5e9"/><stop offset="1" stop-color="#6097a4"/></linearGradient>
+ <linearGradient id="islandTop" x2=".1" y2="1"><stop stop-color="#e4f78d"/><stop offset=".32" stop-color="#8bdc76"/><stop offset=".7" stop-color="#20a77d"/><stop offset="1" stop-color="#08745e"/></linearGradient>
+ <linearGradient id="rock" x2=".4" y2="1"><stop stop-color="#786d5c"/><stop offset=".45" stop-color="#425d55"/><stop offset="1" stop-color="#1c3845"/></linearGradient>
+ <linearGradient id="water" x2="1"><stop stop-color="#d6ffff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#5bd8f2" stop-opacity=".25"/></linearGradient>
+ <linearGradient id="rainbow" x2="1"><stop stop-color="#ff526f"/><stop offset=".17" stop-color="#ff9b45"/><stop offset=".34" stop-color="#ffe45d"/><stop offset=".5" stop-color="#53d98a"/><stop offset=".67" stop-color="#35c7ee"/><stop offset=".83" stop-color="#5476f5"/><stop offset="1" stop-color="#b35de8"/></linearGradient>
+ <linearGradient id="balloon" x2="1"><stop stop-color="#ff8a58"/><stop offset=".5" stop-color="#ffe06a"/><stop offset="1" stop-color="#9a5ce5"/></linearGradient>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="30"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="mist"><feGaussianBlur stdDeviation="14"/></filter>
+ <g id="island" filter="url(#shadow)">
+  <path d="M-190 0 Q0 -100 190 0 L140 120 55 250 -65 205 -155 95Z" fill="url(#rock)"/>
+  <path d="M-205 -12 Q-170 -118 0 -125 Q174 -120 205 -12 Q194 58 0 74 Q-180 57 -205 -12Z" fill="url(#islandTop)"/>
+  <path d="M-150 -43 Q-65 -105 35 -92 Q110 -85 158 -35" fill="none" stroke="#efffa9" stroke-width="20" opacity=".32" stroke-linecap="round"/>
+  <ellipse cx="-55" cy="-66" rx="62" ry="18" fill="#e5ff9d" opacity=".2"/>
+ </g>
+ <g id="balloonShape">
+  <path d="M0 -100 C-88 -95 -105 -8 -78 48 Q-48 98 0 112 Q48 98 78 48 C105 -8 88 -95 0 -100Z" fill="url(#balloon)" stroke="#fff3d0" stroke-opacity=".7" stroke-width="5"/>
+  <path d="M-55 -78 Q-20 -100 -5 -95 L-5 100 Q-45 88 -63 42Z" fill="#fff" opacity=".22"/>
+  <path d="M-48 -91V95 M0 -100V111 M48 -91V95" stroke="url(#rainbow)" stroke-width="22" opacity=".95"/>
+  <path d="M-16 110L-12 145H12L16 110" fill="none" stroke="#75553d" stroke-width="5"/>
+  <path d="M-22 143H22V165H-22Z" fill="#8a6040"/>
+ </g>
+</defs>
+<rect width="1440" height="2560" fill="url(#sky)"/>
+<ellipse cx="1150" cy="380" rx="480" ry="450" fill="url(#glow)"/>
+<circle cx="1120" cy="370" r="145" fill="#fff6c6" opacity=".22" filter="url(#soft)"/>
+<!-- distant atmospheric clouds -->
+<g fill="#fff" opacity=".55" filter="url(#soft)">
+ <ellipse cx="190" cy="610" rx="260" ry="95"/><ellipse cx="430" cy="650" rx="220" ry="70"/>
+ <ellipse cx="1160" cy="820" rx="310" ry="110"/><ellipse cx="1320" cy="890" rx="220" ry="80"/>
+ <ellipse cx="180" cy="1450" rx="300" ry="120"/><ellipse cx="1180" cy="1570" rx="350" ry="135"/>
+</g>
+<!-- far mountain range -->
+<path d="M0 1570L155 1190 265 1420 430 1030 610 1460 790 1120 960 1490 1150 1050 1300 1370 1440 1100V1900H0Z" fill="url(#mount2)" opacity=".82"/>
+<path d="M0 1740L175 1320 305 1610 485 1190 660 1640 835 1260 1010 1645 1190 1210 1350 1540 1440 1390V2020H0Z" fill="url(#mount)" opacity=".84"/>
+<!-- cloud sea -->
+<g fill="#f5ffff" opacity=".68" filter="url(#soft)">
+ <ellipse cx="170" cy="1840" rx="360" ry="140"/><ellipse cx="480" cy="1900" rx="300" ry="130"/>
+ <ellipse cx="1030" cy="1870" rx="420" ry="155"/><ellipse cx="1350" cy="1990" rx="300" ry="120"/>
+</g>
+<!-- floating islands -->
+<g transform="translate(760 770) scale(1.12)"><use href="#island"/><path d="M-30 75Q-15 210 -4 340Q12 365 25 340Q42 210 28 75Z" fill="url(#water)" opacity=".95"/><path d="M-8 90Q-3 220 7 315" stroke="#fff" stroke-width="8" opacity=".75" fill="none"/></g>
+<g transform="translate(210 1010) scale(.68)"><use href="#island"/><path d="M-12 55Q-5 155 3 240Q15 250 18 235Q26 140 15 55Z" fill="url(#water)"/></g>
+<g transform="translate(1280 1240) scale(.78)"><use href="#island"/></g>
+<g transform="translate(600 2110) scale(1.18)"><use href="#island"/><path d="M5 60Q5 170 18 275Q32 292 39 272Q42 170 28 60Z" fill="url(#water)"/></g>
+<g transform="translate(1300 2260) scale(.7)"><use href="#island"/></g>
+<!-- temple on main island -->
+<g transform="translate(760 620)" filter="url(#shadow)">
+ <path d="M-90 12L0 -65 90 12Z" fill="#f7e4b5"/><path d="M-70 12L0 -45 70 12Z" fill="#d4b77d"/>
+ <rect x="-64" y="12" width="128" height="62" rx="4" fill="#e8d5a6"/><path d="M-78 12H78V26H-78Z" fill="#fff0c6"/>
+ <path d="M-15 74V30Q0 5 15 30V74Z" fill="#647b78"/><path d="M-105 80H105V94H-105Z" fill="#b89c6a"/>
+</g>
+<!-- rainbow arcs in open sky -->
+<g fill="none" stroke-width="20" opacity=".58">
+ <path d="M80 980C180 590 510 430 850 520" stroke="#ff6a80"/>
+ <path d="M105 1005C215 650 510 495 820 570" stroke="#ffb75c"/>
+ <path d="M130 1030C245 710 520 555 790 620" stroke="#ffe66d"/>
+ <path d="M155 1055C275 770 525 615 760 670" stroke="#6fe49c"/>
+ <path d="M180 1080C305 825 535 675 730 720" stroke="#58d8f3"/>
+ <path d="M205 1105C335 880 545 735 700 770" stroke="#7a8bff"/>
+ <path d="M230 1130C365 935 555 795 670 820" stroke="#c17bf0"/>
+</g>
+<!-- hot air balloons -->
+<g transform="translate(1160 700) scale(.72)" filter="url(#shadow)"><use href="#balloonShape"/></g>
+<g transform="translate(340 1190) scale(.58)" filter="url(#shadow)"><use href="#balloonShape"/></g>
+<g transform="translate(1080 1660) scale(.52)" filter="url(#shadow)"><use href="#balloonShape"/></g>
+<g transform="translate(900 330) scale(.4)" filter="url(#shadow)"><use href="#balloonShape"/></g>
+<!-- foreground drifting mist -->
+<g fill="#fff" opacity=".38" filter="url(#soft)"><ellipse cx="230" cy="2330" rx="400" ry="100"/><ellipse cx="1100" cy="2450" rx="470" ry="130"/></g>
+</svg>
